@@ -1,0 +1,811 @@
+{
+  "schema_version": "1.0.0",
+  "academy": {
+    "name_en": "Learn AI Academy",
+    "name_ar": "أكاديمية تعلم الذكاء الاصطناعي",
+    "founder": "Eng. Ibrahim Elghazaly (م. إبراهيم الغزالي)",
+    "role": "AI Solutions Lead @ ELARABY Group | Founder @ Learn AI Academy",
+    "website": "https://tantajobs.com",
+    "projects_url": "https://tantajobs.com/projects",
+    "whatsapp": "+20 109 803 0332",
+    "regions": ["Egypt", "Saudi Arabia", "UAE", "GCC", "Global Arabic Speakers"]
+  },
+  "tracks": [
+    {
+      "track_id": "ai-agents-mcp",
+      "category": "ai-agents",
+      "level": "intermediate",
+      "duration_weeks": 6,
+      "title_en": "AI Agents, Private Arabic RAG & Model Context Protocol (MCP)",
+      "title_ar": "مسار وكلاء الذكاء الاصطناعي وأنظمة RAG المحلية وبروتوكول MCP",
+      "summary_en": "Engineer production multi-agent systems, zero-leakage on-premise Arabic RAG with Ollama, and secure Model Context Protocol (MCP) servers for Claude, ChatGPT, Gemini, Antigravity, and Cursor.",
+      "summary_ar": "بناء وكلاء ذكاء اصطناعي جاهزين للإنتاج، وأنظمة بحث واسترجاع عربية محلية 100% عبر Ollama، وخوادم MCP آمنة لربط Claude و ChatGPT و Cursor بقواعد البيانات والأنظمة المؤسسية.",
+      "prerequisites_en": ["Basic Python or TypeScript", "REST APIs & JSON fundamentals"],
+      "prerequisites_ar": ["أساسيات بايثون أو تايب سكريبت", "فهم مبسط لواجهات REST APIs وملفات JSON"],
+      "outcomes_en": [
+        "Build and test a zero-trust MCP stdio server with strict input schemas",
+        "Deploy an on-premise Arabic+English hybrid BM25 + Vector RAG system with Ollama",
+        "Implement Human-in-the-Loop (HITL) approval guardrails and agent-to-agent (A2A) manifests"
+      ],
+      "outcomes_ar": [
+        "بناء واختبار خادم MCP آمن بواجهات أدوات موثّقة",
+        "تشغيل نظام RAG عربي محلي بالكامل بدون تسريب بيانات للشبكة السحابية",
+        "تطبيق قفل التأكيد البشري (HITL) وبروتوكول التواصل بين الوكلاء A2A"
+      ],
+      "modules": [
+        {
+          "module_number": 1,
+          "title_en": "Designing Secure Model Context Protocol (MCP) Tool Servers",
+          "title_ar": "تصميم خوادم بروتوكول سياق النموذج (MCP) الآمنة",
+          "duration_minutes": 90,
+          "objectives_en": [
+            "Explain JSON-RPC 2.0 stdio transport and MCP tool discovery",
+            "Enforce read-only SQL guards and strict JSON Schema validation",
+            "Connect a custom MCP server to Claude Desktop, Cursor, and Antigravity"
+          ],
+          "objectives_ar": [
+            "فهم آلية JSON-RPC 2.0 واكتشاف الأدوات في بروتوكول MCP",
+            "تطبيق ضوابط القراءة فقط لقواعد البيانات والتحقق من المخططات",
+            "ربط خادم MCP مخصص مع Claude Desktop و Cursor و Antigravity"
+          ],
+          "glossary": [
+            {"term_en": "Model Context Protocol (MCP)", "term_ar": "بروتوكول سياق النموذج — معيار موحد لربط النماذج بالأدوات والبيانات"},
+            {"term_en": "Human-in-the-Loop (HITL)", "term_ar": "المراجعة والتأكيد البشري قبل تنفيذ الإجراءات الحساسة"},
+            {"term_en": "A2A Agent Card", "term_ar": "بطاقة تعريف الوكيل الذكي للتواصل والتكامل بين الوكلاء"}
+          ],
+          "demo_steps": [
+            "Inspect protocol/agent-card.json and mcp/server.py",
+            "Run JSON-RPC initialize and tools/list over stdio",
+            "Invoke list_arabic_tracks and get_open_source_projects live",
+            "Verify error responses on malformed arguments"
+          ],
+          "linked_repos": ["learn-ai-academy-agent-protocol", "mcp-enterprise-business-server"],
+          "rubric": [
+            "Server responds cleanly to initialize and tools/list (30%)",
+            "All tool inputs validate required fields and reject unsafe payloads (35%)",
+            "Automated unit tests pass over a real subprocess pipe (35%)"
+          ]
+        },
+        {
+          "module_number": 2,
+          "title_en": "100% On-Premise Private Arabic RAG (FastAPI + Ollama + Hybrid Search)",
+          "title_ar": "بناء نظام RAG عربي محلي خاص بالكامل (FastAPI + Ollama)",
+          "duration_minutes": 105,
+          "objectives_en": [
+            "Normalize Arabic orthography (Alef/Ta Marbuta/diacritics) before indexing",
+            "Combine BM25 lexical matching with dense semantic embeddings via RRF",
+            "Enforce strict citation grounding with zero cloud data leakage"
+          ],
+          "objectives_ar": [
+            "معالجة وتطبيع النصوص العربية قبل الفهرسة لتحسين دقة البحث",
+            "الدمج بين البحث النصي BM25 والبحث الدلالي بالمتجهات",
+            "فرض الاستشهاد الحرفي بالمصادر الداخلية بدون إرسال البيانات للسحابة"
+          ],
+          "glossary": [
+            {"term_en": "Arabic Orthographic Normalization", "term_ar": "تطبيع الحروف العربية (الألف والتاء المربوطة والتشكيل)"},
+            {"term_en": "Hybrid Retrieval (BM25 + Vector)", "term_ar": "الاسترجاع الهجين الذي يجمع الدقة اللفظية والفهم الدلالي"}
+          ],
+          "demo_steps": [
+            "Ingest Arabic HR/SOP policies into local vector + BM25 index",
+            "Compare lexical-only vs hybrid retrieval precision on Arabic queries",
+            "Run local Ollama Qwen/Llama citation synthesis"
+          ],
+          "linked_repos": ["private-arabic-local-rag"],
+          "rubric": [
+            "Arabic normalization unit tests pass (30%)",
+            "Hybrid ranking returns exact policy citation in top-3 (40%)",
+            "Zero external API calls verified during local query run (30%)"
+          ]
+        },
+        {
+          "module_number": 3,
+          "title_en": "Multi-Agent Company Operations & Conversational WhatsApp CRM",
+          "title_ar": "تنسيق الوكلاء المتعددين ووكيل مبيعات واتساب الذكي",
+          "duration_minutes": 95,
+          "objectives_en": [
+            "Design specialized agent roles with explicit handoff state machines",
+            "Implement bilingual lead qualification and HITL escalation",
+            "Visualize multi-agent pipeline telemetry in an executive dashboard"
+          ],
+          "objectives_ar": [
+            "تصميم أدوار وكلاء متخصصين مع مسار انتقال واضح للحالات",
+            "تأهيل العملاء باللغتين العربية والإنجليزية مع تحويل بشري ذكي",
+            "عرض مؤشرات عمل الوكلاء في لوحة قيادة تنفيذية تفاعلية"
+          ],
+          "glossary": [
+            {"term_en": "Multi-Agent Orchestration", "term_ar": "تنسيق عدة وكلاء متخصصين لإتمام مهام مؤسسية متكاملة"},
+            {"term_en": "Lead Qualification Score", "term_ar": "تقييم جاهزية العميل المحتمل تلقائياً حسب نيته وميزانيته"}
+          ],
+          "demo_steps": [
+            "Launch ai-company-os-3d-dashboard and trace the 6-stage lead pipeline",
+            "Test Arabic/English WhatsApp CRM webhook classification",
+            "Validate HITL handoff payload for HOT enterprise leads"
+          ],
+          "linked_repos": ["arabic-whatsapp-crm-ai-agent", "ai-company-os-3d-dashboard"],
+          "rubric": [
+            "Correct HOT/WARM/COLD routing across 5 bilingual test messages (40%)",
+            "HITL confirmation lock blocks unapproved outbound sends (30%)",
+            "Clean structured JSON audit logs exported (30%)"
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "python-ai-cv",
+      "category": "python",
+      "level": "beginner-to-intermediate",
+      "duration_weeks": 6,
+      "title_en": "Python for AI Engineering, Computer Vision & Real-Time OCR/Tracking",
+      "title_ar": "مسار بايثون لهندسة الذكاء الاصطناعي والرؤية الحاسوبية والتتبع اللحظي",
+      "summary_en": "Master practical Python engineering from clean modular architecture to OpenCV perspective homography, sports tactical tracking, highway speed radar, and Egypt/Saudi ZATCA Arabic invoice OCR.",
+      "summary_ar": "إتقان بايثون العملي لبناء أنظمة الذكاء الاصطناعي والرؤية الحاسوبية عبر OpenCV Homography، تتبع الملاعب الرياضية، رادار السرعة المروري، واستخراج فواتير الضريبة المصرية والسعودية ZATCA.",
+      "prerequisites_en": ["Curiosity and basic computer literacy (zero prior CV needed)"],
+      "prerequisites_ar": ["شغف بالتطبيق العملي ومهارات استخدام الحاسوب الأساسية"],
+      "outcomes_en": [
+        "Calibrate broadcast camera homography matrices with OpenCV RANSAC",
+        "Build multi-object trackers computing metric speed, distance, and passing lanes",
+        "Parse and audit Arabic/English invoices with 14% Egypt VAT & 15% KSA ZATCA TLV QR validation"
+      ],
+      "outcomes_ar": [
+        "معايرة مصفوفة التحويل المنظوري Homography باستخدام OpenCV",
+        "بناء متتبع متعدد الأجسام لحساب السرعة والمسافة ومسارات التمرير بالمتر",
+        "استخراج ومراجعة الفواتير العربية وحساب ضريبة القيمة المضافة ورموز ZATCA"
+      ],
+      "modules": [
+        {
+          "module_number": 1,
+          "title_en": "OpenCV Perspective Homography & Real-Time Metric Projection",
+          "title_ar": "التحويل المنظوري OpenCV Homography والإسقاط المتري الحقيقي",
+          "duration_minutes": 90,
+          "objectives_en": [
+            "Estimate 3x3 projective homography matrices with cv2.findHomography",
+            "Measure pixel and metric reprojection error",
+            "Project broadcast bounding-box foot-points onto a 2D radar plane"
+          ],
+          "objectives_ar": [
+            "حساب مصفوفة Homography باستخدام cv2.findHomography",
+            "قياس خطأ إعادة الإسقاط بالمتر وبالبكسل للتحقق من الدقة",
+            "إسقاط نقاط أقدام اللاعبين أو المركبات على خريطة ثنائية الأبعاد"
+          ],
+          "glossary": [
+            {"term_en": "Homography Matrix (H)", "term_ar": "مصفوفة تحويل منظوري 3×3 تحول إحداثيات الكاميرا لإحداثيات أرضية مترية"},
+            {"term_en": "Reprojection Error", "term_ar": "مقياس دقة المعايرة بين النقاط الحقيقية والنقاط المُسقطة"}
+          ],
+          "demo_steps": [
+            "Run src/tactical_tracker.py on Football and Basketball presets",
+            "Inspect reprojection error and 2D convex hull compactness",
+            "Preview split-screen broadcast + radar canvas in web/index.html"
+          ],
+          "linked_repos": ["sports-tactical-vision-tracker", "ai-traffic-speed-radar-cv"],
+          "rubric": [
+            "Homography round-trip error below 0.05m (35%)",
+            "Velocity calculation verified against known linear motion (35%)",
+            "Unit test suite passes with zero errors (30%)"
+          ]
+        },
+        {
+          "module_number": 2,
+          "title_en": "Highway Traffic Speed Radar & Multi-Lane Velocity Analytics",
+          "title_ar": "بناء رادار سرعة مروري بالرؤية الحاسوبية وتتبع المركبات",
+          "duration_minutes": 85,
+          "objectives_en": [
+            "Map highway lanes into bird's-eye metric space",
+            "Smooth vehicle km/h estimates and detect overspeed events",
+            "Export structured CSV/JSON telemetry logs"
+          ],
+          "objectives_ar": [
+            "تحويل حارات الطريق السريع إلى منظور علوي متري",
+            "تنعيم حساب سرعة المركبات ورصد مخالفات السرعة تلقائياً",
+            "تصدير تقارير الرصد بصيغ CSV و JSON"
+          ],
+          "glossary": [
+            {"term_en": "Bird's-Eye View (BEV)", "term_ar": "منظور عين الطائر العلوي لقياس المسافات الحقيقية بدقة"}
+          ],
+          "demo_steps": [
+            "Calibrate 4-corner highway perspective trapezoid",
+            "Simulate multi-lane traffic flow and verify km/h error bounds",
+            "Launch web simulator to inspect overspeed bounding boxes"
+          ],
+          "linked_repos": ["ai-traffic-speed-radar-cv"],
+          "rubric": [
+            "Overspeed alerts fire accurately at configured km/h threshold (50%)",
+            "Clean CSV/JSON export verified by tests (50%)"
+          ]
+        },
+        {
+          "module_number": 3,
+          "title_en": "Arabic Invoice OCR, Tax Auditing & ERP Pipeline (Egypt 14% / KSA ZATCA 15%)",
+          "title_ar": "أتمتة قراءة الفواتير العربية ومراجعة الضرائب والربط مع ERP",
+          "duration_minutes": 95,
+          "objectives_en": [
+            "Extract Arabic/English vendor totals, tax numbers, and line items",
+            "Encode/decode Saudi ZATCA Phase-1 TLV Base64 QR codes",
+            "Validate arithmetic and Egypt 14% / KSA 15% VAT before ERP posting"
+          ],
+          "objectives_ar": [
+            "استخراج بيانات الفواتير العربية والإنجليزية والبنود التفصيلية",
+            "فك وتشفير رمز الاستجابة السريعة لهيئة الزكاة والضريبة ZATCA TLV",
+            "التدقيق الحسابي التلقائي قبل ترحيل الفاتورة إلى Odoo أو SAP"
+          ],
+          "glossary": [
+            {"term_en": "ZATCA TLV QR", "term_ar": "ترميز Tag-Length-Value المعتمد في الفاتورة الإلكترونية السعودية"}
+          ],
+          "demo_steps": [
+            "Parse sample Egyptian & Saudi VAT invoices",
+            "Trigger arithmetic discrepancy check on a modified line item",
+            "Export Odoo/SAP-ready CSV & webhook payload"
+          ],
+          "linked_repos": ["arabic-invoice-ocr-erp-pipeline"],
+          "rubric": [
+            "ZATCA TLV decode/encode round-trip passes (40%)",
+            "Math/VAT audit catches intentional discrepancies (60%)"
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "n8n-hybrid-automation",
+      "category": "n8n-automation",
+      "level": "beginner-to-advanced",
+      "duration_weeks": 5,
+      "title_en": "Production n8n Automation, Multi-Agent Workflows & Local Nod Hybrid Agents",
+      "title_ar": "مسار أتمتة n8n الاحترافية والوكلاء المتعددين والأتمتة الهجينة مع Nod",
+      "summary_en": "Design resilient n8n Cloud workflows with native credentials, structured AI parsers with autoFix, Telegram/WhatsApp HITL approvals, dedicated error handlers, and n8n Labs Nod local sandboxed playbooks.",
+      "summary_ar": "تصميم سير عمل n8n سحابي احترافي بمستوى الإنتاج مع حماية البيانات، ومخرجات JSON منظمة ذاتية الإصلاح، وموافقات بشرية عبر تليجرام وواتساب، وربطه مع وكلاء n8n Labs Nod المحليين.",
+      "prerequisites_en": ["Basic understanding of webhooks, Google Sheets, and messaging apps"],
+      "prerequisites_ar": ["فهم مبسط للـ Webhooks وجداول Google Sheets وتطبيقات المراسلة"],
+      "outcomes_en": [
+        "Build importable, zero-secret n8n workflows validated by automated schema/security tests",
+        "Wire multi-source Merge nodes, Error Workflows, and 4xx/5xx Webhook API responders",
+        "Architect hybrid n8n Cloud + n8n Labs Nod local agent pipelines with strict HITL locks"
+      ],
+      "outcomes_ar": [
+        "بناء ملفات n8n قابلة للاستيراد وخالية تماماً من المفاتيح المكشوفة مع فحص آلي",
+        "إعداد معالجات الأخطاء المستقلة وردود 4xx/5xx الاحترافية للـ Webhooks",
+        "تصميم معمارية هجينة بين n8n Cloud و n8n Labs Nod المحلي بحدود أمان واضحة"
+      ],
+      "modules": [
+        {
+          "module_number": 1,
+          "title_en": "Hybrid n8n Cloud + n8n Labs Nod Architecture & Daily Arabic AI Publisher",
+          "title_ar": "الأتمتة الهجينة (n8n Cloud + Nod) ونشرة أخبار الذكاء الاصطناعي اليومية",
+          "duration_minutes": 90,
+          "objectives_en": [
+            "Separate local sandboxed tasks (Nod) from 24/7 cloud workflows (n8n Cloud)",
+            "Wire 3 live sources (ArXiv + AI News + GitHub) into a 3-input Merge node",
+            "Add Telegram sendAndWait Human-in-the-Loop editorial approval before publishing"
+          ],
+          "objectives_ar": [
+            "الفصل الآمن بين المهام المحلية في Nod والمهام السحابية في n8n Cloud",
+            "دمج 3 مصادر أخبار وبحث علمي عبر عقدة Merge بـ 3 مدخلات صريحة",
+            "إضافة بوابة موافقة بشرية عبر تليجرام قبل النشر على Google Sheets وواتساب"
+          ],
+          "glossary": [
+            {"term_en": "sendAndWait HITL Gate", "term_ar": "عقدة إيقاف مؤقت تنتظر موافقة المشرف البشري قبل المتابعة"},
+            {"term_en": "n8n Labs Nod", "term_ar": "الوكيل الشخصي المحلي المعزول للعمل الآمن على الملفات والبوابات الداخلية"}
+          ],
+          "demo_steps": [
+            "Run python3 tests/validate_workflows.py to audit all workflow JSONs",
+            "Walk through daily-ai-news-arxiv-publisher.json node by node",
+            "Inspect morning-executive-brief.md sandbox boundaries"
+          ],
+          "linked_repos": ["n8n-nod-hybrid-automation-kit"],
+          "rubric": [
+            "Zero hardcoded secrets and zero $env references (40%)",
+            "3-input Merge sets explicit numberOfInputs: 3 (30%)",
+            "Error handler workflow and Cairo timezone configured (30%)"
+          ]
+        },
+        {
+          "module_number": 2,
+          "title_en": "Authenticated Webhook APIs, Set IIFE Schema Validation & 5xx Safety",
+          "title_ar": "بناء واجهات Webhook محمية والتحقق من المدخلات ومعالجة أخطاء 5xx",
+          "duration_minutes": 85,
+          "objectives_en": [
+            "Protect inbound webhooks using native httpHeaderAuth credentials",
+            "Implement the n8n Set IIFE schema validator returning HTTP 400 + request_schema",
+            "Wire onError: continueErrorOutput on every fallible node to a sanitized 5xx responder"
+          ],
+          "objectives_ar": [
+            "تأمين نقاط Webhook عبر مصادقة Header Auth الأصلية في n8n",
+            "التحقق من صحة البيانات وإرجاع رمز 400 منظم للعميل",
+            "ربط مخرجات الأخطاء لكل عقدة قابلة للفشل برد 5xx آمن لا يسرّب تفاصيل داخلية"
+          ],
+          "glossary": [
+            {"term_en": "continueErrorOutput", "term_ar": "توجيه مسار الخطأ في العقدة إلى مخرج مستقل لمعالجته بأمان"}
+          ],
+          "demo_steps": [
+            "Inspect hybrid-nod-lead-qualifier.json validation and 5xx branches",
+            "Simulate invalid payload -> verify 400 validation_error contract",
+            "Verify structured AI outputParser with autoFix: true"
+          ],
+          "linked_repos": ["n8n-nod-hybrid-automation-kit"],
+          "rubric": [
+            "All fallible nodes wire main[1] to 5xx responder (50%)",
+            "400 response echoes request_schema cleanly (50%)"
+          ]
+        },
+        {
+          "module_number": 3,
+          "title_en": "Multi-Agent Executive Assistant with Deep Research Sub-Agent & Ollama Swap",
+          "title_ar": "بناء مساعد تنفيذي متعدد الوكلاء مع وكيل بحث عميق وخيار Ollama محلي",
+          "duration_minutes": 100,
+          "objectives_en": [
+            "Orchestrate Google Workspace tools (Docs, Drive, Sheets, Gmail, Calendar)",
+            "Delegate web research to a stateless sub-workflow with typed inputs",
+            "Swap cloud OpenAI models to 100% local Ollama inside Docker Compose"
+          ],
+          "objectives_ar": [
+            "ربط أدوات Google Workspace وواتساب مع وكيل تنفيذي ذكي",
+            "تفويض البحث العميق إلى سير عمل فرعي مستقل بمدخلات محددة الأنواع",
+            "التبديل السلس إلى تشغيل النماذج محلياً عبر Ollama و Docker"
+          ],
+          "glossary": [
+            {"term_en": "Stateless Sub-Workflow Tool", "term_ar": "سير عمل فرعي مستقل يعمل كأداة قابلة لإعادة الاستخدام للوكيل الذكي"}
+          ],
+          "demo_steps": [
+            "Inspect multi-agent-executive-assistant.json and research-subagent.json",
+            "Run automated Node.js workflow validator",
+            "Walk through Egypt/Gulf timezone-aware calendar booking"
+          ],
+          "linked_repos": ["n8n-multi-agent-executive-assistant"],
+          "rubric": [
+            "Sub-workflow trigger defines explicit schema inputs (40%)",
+            "HITL messaging confirmation rule enforced (30%)",
+            "Validator passes cleanly (30%)"
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "arabic-data-analysis-bi",
+      "category": "data-analysis",
+      "level": "beginner-to-intermediate",
+      "duration_weeks": 5,
+      "title_en": "Arabic AI Data Analysis, SQL Intelligence & Executive RTL BI Reporting",
+      "title_ar": "مسار تحليل البيانات بالذكاء الاصطناعي وذكاء الأعمال والتقارير التنفيذية العربية",
+      "summary_en": "Turn raw Excel, CSV, and SQLite/SQL enterprise datasets into executive Arabic RTL HTML reports, Z-Score anomaly alerts, and natural-language SQL insights with strict read-only safety.",
+      "summary_ar": "تحويل ملفات Excel و CSV وقواعد بيانات SQL إلى تقارير تنفيذية عربية احترافية RTL، مع اكتشاف القيم الشاذة إحصائياً (Z-Score) وطرح أسئلة الأعمال باللغة الطبيعية بأمان تام.",
+      "prerequisites_en": ["Familiarity with Excel spreadsheets or basic business KPIs"],
+      "prerequisites_ar": ["إلمام أساسي بجداول Excel ومؤشرات الأداء التجارية"],
+      "outcomes_en": [
+        "Profile multi-table CSV/Excel/SQLite business datasets automatically",
+        "Detect revenue and operational anomalies using Z-Score statistics",
+        "Generate executive bilingual RTL HTML KPI dashboards ready for leadership"
+      ],
+      "outcomes_ar": [
+        "تحليل وتوصيف ملفات Excel و CSV وقواعد البيانات تلقائياً",
+        "اكتشاف الشذوذ في المبيعات والعمليات باستخدام معادلة Z-Score",
+        "توليد تقارير HTML تنفيذية عربية متكاملة وجاهزة للإدارة العليا"
+      ],
+      "modules": [
+        {
+          "module_number": 1,
+          "title_en": "Natural-Language Arabic Business Analytics & Safe Read-Only SQL",
+          "title_ar": "تحليل بيانات الأعمال باللغة العربية وحماية استعلامات SQL للقراءة فقط",
+          "duration_minutes": 90,
+          "objectives_en": [
+            "Load Excel/CSV business tables into SQLite for fast analytical queries",
+            "Block destructive SQL statements (DROP/DELETE/UPDATE) via AST/keyword guards",
+            "Translate Arabic management questions into audited SQL aggregations"
+          ],
+          "objectives_ar": [
+            "تحميل جداول Excel و CSV إلى SQLite لتنفيذ تحليلات سريعة",
+            "منع الاستعلامات التعديلية أو الحذفية عبر مرشح القراءة فقط",
+            "ترجمة أسئلة المديرين بالعربية إلى استعلامات SQL دقيقة وموثّقة"
+          ],
+          "glossary": [
+            {"term_en": "Read-Only SQL Guardrail", "term_ar": "حاجز أمان يمنع الوكيل الذكي من تعديل أو حذف بيانات الشركة"}
+          ],
+          "demo_steps": [
+            "Run arabic-data-analyst-ai-agent on MENA retail sample datasets",
+            "Test Arabic revenue breakdown queries by governorate/city",
+            "Verify read-only guard rejects mutation attempts"
+          ],
+          "linked_repos": ["arabic-data-analyst-ai-agent", "mcp-enterprise-business-server"],
+          "rubric": [
+            "Read-only SQL guard blocks all mutation test cases (40%)",
+            "Accurate KPI aggregation on sample dataset (60%)"
+          ]
+        },
+        {
+          "module_number": 2,
+          "title_en": "Statistical Anomaly Detection (Z-Score) & Automated RTL Executive Reports",
+          "title_ar": "اكتشاف الشذوذ الإحصائي وتوليد التقارير التنفيذية العربية RTL",
+          "duration_minutes": 85,
+          "objectives_en": [
+            "Compute rolling means, standard deviations, and Z-Score flags",
+            "Render responsive RTL Arabic HTML executive summaries with key callouts",
+            "Connect data insights to automated weekly notifications"
+          ],
+          "objectives_ar": [
+            "حساب المتوسط والانحراف المعياري ومؤشر Z-Score لاكتشاف القيم الشاذة",
+            "تصدير تقارير HTML عربية احترافية من اليمين لليسار",
+            "ربط نتائج التحليل بتنبيهات دورية للإدارة"
+          ],
+          "glossary": [
+            {"term_en": "Z-Score Anomaly Detection", "term_ar": "قياس انحراف القيمة عن المتوسط الإحصائي لاكتشاف الحالات غير الطبيعية"}
+          ],
+          "demo_steps": [
+            "Generate an RTL HTML executive report from sales CSV",
+            "Inspect flagged Z-Score anomalies and root-cause summaries"
+          ],
+          "linked_repos": ["arabic-data-analyst-ai-agent"],
+          "rubric": [
+            "Detects injected statistical outliers accurately (50%)",
+            "Valid RTL HTML report renders cleanly (50%)"
+          ]
+        },
+        {
+          "module_number": 3,
+          "title_en": "Connecting Corporate BI Data to Claude & Cursor via Enterprise MCP",
+          "title_ar": "ربط بيانات الأعمال مع Claude و Cursor عبر خادم MCP المؤسسي",
+          "duration_minutes": 80,
+          "objectives_en": [
+            "Expose CSV profiling and read-only SQL as MCP tools",
+            "Configure audited HMAC-SHA256 webhook triggers for action handoff"
+          ],
+          "objectives_ar": [
+            "إتاحة فحص ملفات CSV واستعلامات SQL كأدوات MCP قياسية",
+            "تأمين إرسال التوصيات إلى n8n بتوقيع HMAC-SHA256"
+          ],
+          "glossary": [
+            {"term_en": "HMAC-SHA256 Signature", "term_ar": "توقيع تشفيري يثبت هوية المرسل وسلامة البيانات المنقولة"}
+          ],
+          "demo_steps": [
+            "Run mcp-enterprise-business-server CSV profiler and SQL tools",
+            "Verify HMAC webhook signature validation"
+          ],
+          "linked_repos": ["mcp-enterprise-business-server"],
+          "rubric": [
+            "MCP CSV profiler returns schema + null stats cleanly (50%)",
+            "HMAC signature test suite passes (50%)"
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "genai-creative-media",
+      "category": "genai-media",
+      "level": "beginner-to-intermediate",
+      "duration_weeks": 4,
+      "title_en": "Generative AI Commercial Media, Spatial Prompt Engineering & 3D Web Studios",
+      "title_ar": "مسار الذكاء الاصطناعي التوليدي للميديا والإعلانات وهندسة البرومبت البصري",
+      "summary_en": "Create commercial Arabic AI video pipelines (Veo, Kling, Runway + RTL captions + FFmpeg), spatial scene-graph image prompt compilers, and cinematic 3D web experiences.",
+      "summary_ar": "بناء خطوط إنتاج الإعلانات والفيديوهات العربية بالذكاء الاصطناعي (Veo و Kling و Runway مع ترجمة عربية RTL و FFmpeg)، واستوديو برومبت الصور المكانية، وتصميم مواقع الويب السينمائية ثلاثية الأبعاد.",
+      "prerequisites_en": ["No coding required to start; Python/FFmpeg optional for automation labs"],
+      "prerequisites_ar": ["لا يُشترط خبرة برمجية مسبقة للبداية؛ مهارات بايثون اختيارية لأتمتة الإنتاج"],
+      "outcomes_en": [
+        "Compile multi-scene commercial video storyboards for Veo, Kling AI, and Runway",
+        "Render RTL Arabic SRT/ASS captions with safe zones and FFmpeg 9:16/1:1/16:9 exports",
+        "Author spatial JSON scene-graph image prompts and 3D cinematic web prompts"
+      ],
+      "outcomes_ar": [
+        "تصميم سيناريوهات إعلانات متعددة المشاهد لمحركات Veo و Kling و Runway",
+        "توليد ترجمة عربية متناسقة RTL وتصدير المقاسات الثلاثة عبر FFmpeg",
+        "كتابة برومبتات مكانية مهيكلة للصور والواجهات التفاعلية ثلاثية الأبعاد"
+      ],
+      "modules": [
+        {
+          "module_number": 1,
+          "title_en": "Commercial Arabic Video Storyboards, RTL Subtitles & FFmpeg Automation",
+          "title_ar": "أتمتة الإعلانات التجارية العربية والترجمة RTL وتصدير FFmpeg",
+          "duration_minutes": 85,
+          "objectives_en": [
+            "Structure commercial ad beats using JSON storyboard schemas",
+            "Apply Unicode RLE/LRM shaping for clean Arabic RTL ASS/SRT subtitles",
+            "Automate deterministic 9:16 Shorts, 1:1 Feed, and 16:9 YouTube renders"
+          ],
+          "objectives_ar": [
+            "هيكلة مشاهد الإعلان التجاري عبر مخططات Storyboard JSON",
+            "ضبط اتجاه النصوص العربية المختلطة بأرقام وإنجليزية في ملفات الترجمة",
+            "تصدير تلقائي لمقاسات الريلز والمربع واليوتيوب باستخدام FFmpeg"
+          ],
+          "glossary": [
+            {"term_en": "RTL Safe Zone", "term_ar": "المنطقة الآمنة لعرض الترجمة العربية دون تداخل مع واجهات TikTok/Reels"}
+          ],
+          "demo_steps": [
+            "Compile a bilingual commercial storyboard in genai-arabic-video-studio",
+            "Inspect generated Arabic ASS subtitle styling and FFmpeg export commands"
+          ],
+          "linked_repos": ["genai-arabic-video-studio", "media-course-session-1"],
+          "rubric": [
+            "Storyboard JSON validates all shot durations and prompt fields (50%)",
+            "RTL subtitle output preserves Arabic word order and timestamps (50%)"
+          ]
+        },
+        {
+          "module_number": 2,
+          "title_en": "Spatial JSON Scene-Graph Prompting (Nano Banana Prompt Studio)",
+          "title_ar": "هندسة برومبت الصور المكانية بالرسم البياني للمشهد (Nano Banana Studio)",
+          "duration_minutes": 75,
+          "objectives_en": [
+            "Control object placement with bounding-box spatial scene graphs",
+            "Run iterative multi-turn visual edits with consistent brand styling"
+          ],
+          "objectives_ar": [
+            "التحكم الدقيق في تموضع العناصر البصرية عبر الإحداثيات المكانية",
+            "تعديل الصور عبر جولات متتالية مع الحفاظ على الهوية البصرية"
+          ],
+          "glossary": [
+            {"term_en": "Spatial Scene Graph", "term_ar": "وصف هيكلي لعناصر الصورة ومواقعها وعلاقاتها المكانية"}
+          ],
+          "demo_steps": [
+            "Build a spatial bounding-box layout in nano-banana-prompt-studio",
+            "Compile structured prompt JSON and verify preset templates"
+          ],
+          "linked_repos": ["nano-banana-prompt-studio"],
+          "rubric": [
+            "Valid spatial bounding-box coordinates within [0, 1] range (50%)",
+            "Consistent brand palette & lighting directives (50%)"
+          ]
+        },
+        {
+          "module_number": 3,
+          "title_en": "3D Cinematic Web Design Prompt Engineering & Interactive Demos",
+          "title_ar": "تصميم مواقع الويب السينمائية ثلاثية الأبعاد بهندسة البرومبت",
+          "duration_minutes": 80,
+          "objectives_en": [
+            "Translate kinetic motion, lighting, and glassmorphic depth into reproducible prompts",
+            "Customize interactive HTML5 Canvas / CSS3 3D demos for Arabic & English brands"
+          ],
+          "objectives_ar": [
+            "تحويل الحركة والإضاءة والعمق ثلاثي الأبعاد إلى برومبتات قابلة لإعادة الإنتاج",
+            "تخصيص عروض HTML5 Canvas التفاعلية للعلامات التجارية العربية"
+          ],
+          "glossary": [
+            {"term_en": "Kinetic UI Prompting", "term_ar": "توصيف دقيق للفيزياء البصرية والتفاعلات الحركية للواجهات"}
+          ],
+          "demo_steps": [
+            "Launch demos in 3d-cinematic-web-prompts-kit",
+            "Remix an Arabic/English landing page master prompt"
+          ],
+          "linked_repos": ["3d-cinematic-web-prompts-kit"],
+          "rubric": [
+            "Interactive 3D demo runs smoothly at 60fps with zero console errors (100%)"
+          ]
+        }
+      ]
+    }
+  ],
+  "open_source_projects": [
+    {
+      "id": 1,
+      "repo_name": "learn-ai-academy-agent-protocol",
+      "url": "https://github.com/madonamero8-ship-it/learn-ai-academy-agent-protocol",
+      "category": "ai-agents",
+      "title_en": "Learn AI Academy Agent Protocol (MCP + A2A)",
+      "title_ar": "بروتوكول تعاون الوكلاء الذكيين والمعلمين — أكاديمية تعلم الذكاء الاصطناعي",
+      "description_en": "Flagship open-source AI Agents Co-Teaching & Educator Partnership Protocol with a runnable Python MCP stdio server, A2A agent card, and structured Arabic+English curriculum catalog.",
+      "description_ar": "البروتوكول الرئيسي للتعاون مع وكلاء الذكاء الاصطناعي والمعلمين لتعليم العرب الذكاء الاصطناعي مع خادم MCP جاهز وبطاقة A2A ومنهج كامل.",
+      "tech_stack": ["Python", "MCP", "JSON-RPC 2.0", "A2A Protocol"],
+      "tags": ["mcp", "a2a", "ai-agents", "co-teaching", "arabic-ai", "flagship"],
+      "tracks": ["ai-agents-mcp"],
+      "license": "MIT"
+    },
+    {
+      "id": 2,
+      "repo_name": "n8n-nod-hybrid-automation-kit",
+      "url": "https://github.com/madonamero8-ship-it/n8n-nod-hybrid-automation-kit",
+      "category": "n8n-automation",
+      "title_en": "n8n + Nod Hybrid Automation Kit",
+      "title_ar": "حزمة الأتمتة الهجينة (n8n Cloud + n8n Labs Nod)",
+      "description_en": "Production pack combining n8n Cloud workflows (Daily 09:00 Cairo ArXiv + AI News + GitHub Arabic Publisher with Telegram HITL & Bilingual Lead Qualifier API) with n8n Labs Nod local sandboxed agent playbooks and Python validator.",
+      "description_ar": "حزمة أتمتة هجينة تجمع سير عمل n8n Cloud (نشرة أخبار ArXiv اليومية بالعربية وتأهيل العملاء عبر واتساب) مع أدلة الوكيل المحلي المعزول n8n Labs Nod.",
+      "tech_stack": ["n8n", "n8n Labs Nod", "Python", "Telegram HITL", "WhatsApp Cloud API"],
+      "tags": ["n8n", "nod", "hybrid-automation", "arxiv", "hitl", "arabic-ai"],
+      "tracks": ["n8n-hybrid-automation"],
+      "license": "MIT"
+    },
+    {
+      "id": 3,
+      "repo_name": "sports-tactical-vision-tracker",
+      "url": "https://github.com/madonamero8-ship-it/sports-tactical-vision-tracker",
+      "category": "computer-vision",
+      "title_en": "Sports Tactical Vision Tracker (OpenCV Homography + 2D Radar)",
+      "title_ar": "متتبع التكتيك الرياضي بالرؤية الحاسوبية والرادار ثنائي الأبعاد",
+      "description_en": "Real-time Football & Basketball tactical analytics with OpenCV RANSAC homography, velocity/sprint/passing-lane/compactness metrics, and split-screen Broadcast + 2D Radar HTML5 Canvas visualizer.",
+      "description_ar": "تحليل تكتيكي لكرة القدم والسلة باستخدام OpenCV Homography لقياس سرعة اللاعبين ومسارات التمرير والانطلاق مع واجهة عرض مقسّمة ورادار 2D.",
+      "tech_stack": ["Python", "OpenCV", "NumPy", "HTML5 Canvas"],
+      "tags": ["opencv", "homography", "computer-vision", "sports-analytics", "python"],
+      "tracks": ["python-ai-cv"],
+      "license": "MIT"
+    },
+    {
+      "id": 4,
+      "repo_name": "mcp-enterprise-business-server",
+      "url": "https://github.com/madonamero8-ship-it/mcp-enterprise-business-server",
+      "category": "ai-agents",
+      "title_en": "MCP Enterprise Business Server Suite",
+      "title_ar": "خادم MCP المؤسسي للأعمال وقواعد البيانات",
+      "description_en": "Production TypeScript Model Context Protocol (MCP) server with read-only SQL guardrails, CSV/Excel profiler, Arabic+English knowledge search, and HMAC-SHA256 webhook automation for Claude, ChatGPT & Cursor.",
+      "description_ar": "خادم MCP مؤسسي آمن بـ TypeScript لقواعد البيانات للقراءة فقط وتحليل CSV والبحث العربي وإرسال Webhooks موثّقة.",
+      "tech_stack": ["TypeScript", "Node.js", "MCP", "SQLite"],
+      "tags": ["mcp", "enterprise-ai", "claude", "cursor", "sql", "typescript"],
+      "tracks": ["ai-agents-mcp", "arabic-data-analysis-bi"],
+      "license": "MIT"
+    },
+    {
+      "id": 5,
+      "repo_name": "private-arabic-local-rag",
+      "url": "https://github.com/madonamero8-ship-it/private-arabic-local-rag",
+      "category": "ai-agents",
+      "title_en": "100% On-Premise Private Arabic & English Local RAG",
+      "title_ar": "نظام RAG عربي وإنجليزي محلي خاص 100%",
+      "description_en": "Private on-premise Arabic & English Retrieval-Augmented Generation pipeline built with Python FastAPI, Ollama, hybrid BM25 + vector search, and Docker with zero cloud data leakage.",
+      "description_ar": "نظام بحث وإجابة ذكي محلي 100% للسياسات والمستندات العربية والإنجليزية عبر FastAPI و Ollama والبحث الهجين بدون تسريب بيانات.",
+      "tech_stack": ["Python", "FastAPI", "Ollama", "Docker", "Hybrid Search"],
+      "tags": ["rag", "arabic-nlp", "ollama", "local-llm", "privacy", "fastapi"],
+      "tracks": ["ai-agents-mcp"],
+      "license": "MIT"
+    },
+    {
+      "id": 6,
+      "repo_name": "arabic-whatsapp-crm-ai-agent",
+      "url": "https://github.com/madonamero8-ship-it/arabic-whatsapp-crm-ai-agent",
+      "category": "ai-agents",
+      "title_en": "Arabic/English WhatsApp & CRM AI Agent",
+      "title_ar": "وكيل مبيعات وخدمة عملاء واتساب و CRM الذكي",
+      "description_en": "Bilingual Arabic & English WhatsApp sales and customer support AI agent with automatic lead qualification, CRM syncing, n8n workflow, Docker deployment, and Human-in-the-Loop handoff.",
+      "description_ar": "وكيل ذكي للمبيعات وخدمة العملاء على واتساب بالعربية والإنجليزية مع تأهيل تلقائي وربط مع CRM و n8n وتحويل بشري HITL.",
+      "tech_stack": ["TypeScript", "Node.js", "n8n", "WhatsApp Cloud API", "Docker"],
+      "tags": ["whatsapp", "crm", "ai-agents", "arabic-ai", "n8n", "hitl"],
+      "tracks": ["ai-agents-mcp", "n8n-hybrid-automation"],
+      "license": "MIT"
+    },
+    {
+      "id": 7,
+      "repo_name": "arabic-data-analyst-ai-agent",
+      "url": "https://github.com/madonamero8-ship-it/arabic-data-analyst-ai-agent",
+      "category": "data-analysis",
+      "title_en": "Autonomous Arabic & English Data Analyst AI Agent",
+      "title_ar": "محلل البيانات الذكي باللغة العربية والإنجليزية",
+      "description_en": "Autonomous Python data analysis agent for Excel/CSV/SQLite executive KPIs, Z-Score statistical anomaly detection, read-only SQL guards, and RTL HTML executive report generation.",
+      "description_ar": "محلل بيانات ذكي لاستخراج مؤشرات الأداء من Excel و CSV و SQL واكتشاف الشذوذ الإحصائي وتوليد تقارير تنفيذية عربية RTL.",
+      "tech_stack": ["Python", "Pandas", "SQLite", "HTML RTL"],
+      "tags": ["data-analysis", "bi", "excel", "sql", "arabic-ai", "python"],
+      "tracks": ["arabic-data-analysis-bi"],
+      "license": "MIT"
+    },
+    {
+      "id": 8,
+      "repo_name": "genai-arabic-video-studio",
+      "url": "https://github.com/madonamero8-ship-it/genai-arabic-video-studio",
+      "category": "genai-media",
+      "title_en": "GenAI Arabic Commercial Video Studio",
+      "title_ar": "استوديو أتمتة الإعلانات والفيديوهات العربية بالذكاء الاصطناعي",
+      "description_en": "Commercial ad storyboard compiler for Google Veo, Kling AI & Runway, RTL Arabic SRT/ASS subtitle engine with safe zones, and deterministic FFmpeg 9:16 / 1:1 / 16:9 multi-aspect exporter.",
+      "description_ar": "منصة أتمتة الإعلانات والفيديوهات القصيرة العربية (مخططات Veo و Kling و Runway + ترجمة RTL + تصدير FFmpeg متعدد المقاسات).",
+      "tech_stack": ["Python", "FFmpeg", "Veo/Kling/Runway", "RTL SRT/ASS"],
+      "tags": ["genai-video", "arabic-subtitles", "ffmpeg", "veo", "kling", "shorts"],
+      "tracks": ["genai-creative-media"],
+      "license": "MIT"
+    },
+    {
+      "id": 9,
+      "repo_name": "n8n-multi-agent-executive-assistant",
+      "url": "https://github.com/madonamero8-ship-it/n8n-multi-agent-executive-assistant",
+      "category": "n8n-automation",
+      "title_en": "n8n Multi-Agent Executive Assistant (Arabic & English)",
+      "title_ar": "المساعد التنفيذي متعدد الوكلاء على n8n",
+      "description_en": "Bilingual n8n Multi-Agent Executive Assistant with 12-turn session memory, DeepSeek/OpenAI + Tavily research sub-agent, Google Workspace & WhatsApp Cloud API tools, HITL lock, Ollama swap, and error monitor.",
+      "description_ar": "مساعد تنفيذي متعدد الوكلاء على n8n مع وكيل بحث عميق وتكامل Google Workspace وواتساب وحماية HITL وخيار Ollama محلي.",
+      "tech_stack": ["n8n", "OpenAI/DeepSeek", "Ollama", "Google Workspace", "Node.js"],
+      "tags": ["n8n", "multi-agent", "executive-assistant", "arabic-ai", "ollama"],
+      "tracks": ["n8n-hybrid-automation"],
+      "license": "MIT"
+    },
+    {
+      "id": 10,
+      "repo_name": "awesome-arabic-ai-learning-2026",
+      "url": "https://github.com/madonamero8-ship-it/awesome-arabic-ai-learning-2026",
+      "category": "curriculum",
+      "title_en": "Awesome Arabic AI Learning Roadmap (2026)",
+      "title_ar": "خارطة طريق تعلم الذكاء الاصطناعي بالعربية 2026",
+      "description_en": "Curated bilingual Arabic & English roadmap for learning AI, AI Agents, n8n automation, Python, Data Analysis & GenAI Media across Egypt, Saudi Arabia, UAE & GCC.",
+      "description_ar": "دليل وخارطة طريق شاملة باللغتين العربية والإنجليزية لتعلم الذكاء الاصطناعي والوكلاء والأتمتة وتحليل البيانات في مصر والخليج.",
+      "tech_stack": ["Markdown", "Curriculum", "Bilingual EN/AR"],
+      "tags": ["awesome-list", "roadmap", "arabic-ai", "egypt", "saudi-ai", "uae-ai"],
+      "tracks": ["ai-agents-mcp", "python-ai-cv", "n8n-hybrid-automation", "arabic-data-analysis-bi", "genai-creative-media"],
+      "license": "MIT"
+    },
+    {
+      "id": 11,
+      "repo_name": "ai-traffic-speed-radar-cv",
+      "url": "https://github.com/madonamero8-ship-it/ai-traffic-speed-radar-cv",
+      "category": "computer-vision",
+      "title_en": "AI Traffic Speed Radar CV (OpenCV + YOLOv8/ByteTrack)",
+      "title_ar": "رادار قياس سرعة المرور بالرؤية الحاسوبية والذكاء الاصطناعي",
+      "description_en": "OpenCV bird's-eye perspective homography vehicle speed radar ready for YOLOv8 + ByteTrack with multi-lane metric calibration, overspeed alerts, CSV/JSON export, and HTML5 Canvas simulator.",
+      "description_ar": "رادار مروري لقياس سرعة المركبات بـ OpenCV Homography وجاهز لـ YOLOv8/ByteTrack مع تنبيهات تجاوز السرعة ومحاكي ويب تفاعلي.",
+      "tech_stack": ["Python", "OpenCV", "YOLOv8/ByteTrack", "HTML5 Canvas"],
+      "tags": ["computer-vision", "opencv", "speed-radar", "homography", "python"],
+      "tracks": ["python-ai-cv"],
+      "license": "MIT"
+    },
+    {
+      "id": 12,
+      "repo_name": "arabic-invoice-ocr-erp-pipeline",
+      "url": "https://github.com/madonamero8-ship-it/arabic-invoice-ocr-erp-pipeline",
+      "category": "python",
+      "title_en": "Arabic Invoice OCR to ERP Pipeline (Egypt 14% & KSA ZATCA 15%)",
+      "title_ar": "منظومة قراءة الفواتير العربية OCR والربط مع ERP (مصر 14% والسعودية ZATCA 15%)",
+      "description_en": "Python Arabic/English invoice OCR parser, automated VAT & math auditor, ZATCA TLV QR codec, n8n webhook automation, Odoo/SAP CSV exporter, and animated OCR bounding-box visualizer.",
+      "description_ar": "محلل فواتير عربية بـ Python مع مراجعة ضريبة القيمة المضافة ورموز ZATCA TLV والترحيل التلقائي إلى Odoo و SAP و n8n.",
+      "tech_stack": ["Python", "OCR", "ZATCA TLV", "n8n", "ERP CSV"],
+      "tags": ["ocr", "arabic-invoice", "zatca", "egypt-vat", "erp", "python"],
+      "tracks": ["python-ai-cv", "arabic-data-analysis-bi"],
+      "license": "MIT"
+    },
+    {
+      "id": 13,
+      "repo_name": "ai-company-os-3d-dashboard",
+      "url": "https://github.com/madonamero8-ship-it/ai-company-os-3d-dashboard",
+      "category": "ai-agents",
+      "title_en": "AI Company City OS — 3D Isometric Command Center",
+      "title_ar": "نظام تشغيل الشركة بالذكاء الاصطناعي — مركز قيادة ثلاثي الأبعاد",
+      "description_en": "Interactive 3D isometric HTML5 Canvas command center visualizing 7 autonomous company AI agents, animated department towers, 6-stage lead pipeline stepper, bilingual AR/EN UI, and Python backend.",
+      "description_ar": "لوحة قيادة تفاعلية ثلاثية الأبعاد تستعرض 7 وكلاء ذكاء اصطناعي مؤسسيين ومسار العملاء بـ 6 مراحل بواجهة عربية وإنجليزية.",
+      "tech_stack": ["HTML5 Canvas", "JavaScript", "Python", "FastAPI"],
+      "tags": ["multi-agent", "dashboard", "3d-canvas", "arabic-ui", "ai-os"],
+      "tracks": ["ai-agents-mcp"],
+      "license": "MIT"
+    },
+    {
+      "id": 14,
+      "repo_name": "3d-cinematic-web-prompts-kit",
+      "url": "https://github.com/madonamero8-ship-it/3d-cinematic-web-prompts-kit",
+      "category": "genai-media",
+      "title_en": "3D Cinematic Web Prompts Kit",
+      "title_ar": "حزمة برومبتات تصميم مواقع الويب السينمائية ثلاثية الأبعاد",
+      "description_en": "Bilingual English & Arabic master prompt vault and 6 runnable interactive 3D, glassmorphic, and kinetic HTML5/CSS3/Canvas web showcase demos.",
+      "description_ar": "مكتبة برومبتات عربية وإنجليزية و6 عروض ويب سينمائية ثلاثية الأبعاد جاهزة للتشغيل والتعديل المباشر.",
+      "tech_stack": ["HTML5", "CSS3 3D", "Canvas JS", "Prompt Engineering"],
+      "tags": ["prompt-engineering", "3d-web", "genai", "arabic-prompts", "frontend"],
+      "tracks": ["genai-creative-media"],
+      "license": "MIT"
+    },
+    {
+      "id": 15,
+      "repo_name": "nano-banana-prompt-studio",
+      "url": "https://github.com/madonamero8-ship-it/nano-banana-prompt-studio",
+      "category": "genai-media",
+      "title_en": "Nano Banana Spatial Prompt Studio",
+      "title_ar": "استوديو هندسة البرومبت البصري المكاني (Nano Banana)",
+      "description_en": "Spatial JSON scene-graph prompt compiler, interactive bounding-box visual web studio, and Gemini GenAI SDK multi-turn runner for precision commercial image generation & editing.",
+      "description_ar": "مجمّع برومبتات الصور المكانية عبر JSON Scene Graph مع استوديو صناديق التموضع وتكامل Gemini GenAI SDK.",
+      "tech_stack": ["Python", "Gemini GenAI SDK", "Spatial JSON", "Web Studio"],
+      "tags": ["prompt-engineering", "gemini", "image-editing", "spatial-json", "genai"],
+      "tracks": ["genai-creative-media"],
+      "license": "MIT"
+    },
+    {
+      "id": 16,
+      "repo_name": "media-course-session-1",
+      "url": "https://github.com/madonamero8-ship-it/media-course-session-1",
+      "category": "genai-media",
+      "title_en": "Arabic GenAI Media Course — Interactive Session 1",
+      "title_ar": "درس الميديا بالذكاء الاصطناعي — الجلسة الأولى (عرض تفاعلي + دليل)",
+      "description_en": "Interactive Arabic GenAI media workshop presentation and companion PDF study guide from Learn AI Academy's live training series.",
+      "description_ar": "عرض تفاعلي ودليل تطبيقي من الجلسة الأولى لدورة إنتاج الميديا بالذكاء الاصطناعي من أكاديمية تعلم الذكاء الاصطناعي.",
+      "tech_stack": ["Interactive HTML", "Arabic Curriculum", "GenAI Media"],
+      "tags": ["arabic-course", "genai-media", "workshop", "education"],
+      "tracks": ["genai-creative-media"],
+      "license": "MIT"
+    },
+    {
+      "id": 17,
+      "repo_name": "gharbia-ai-edu",
+      "url": "https://github.com/madonamero8-ship-it/gharbia-ai-edu",
+      "category": "curriculum",
+      "title_en": "Gharbia Education AI Preparatory Showcase Portal",
+      "title_ar": "بوابة مشاريع الذكاء الاصطناعي للتعليم الإعدادي بالغربية",
+      "description_en": "Live educational showcase portal empowering Egyptian preparatory students and educators to explore hands-on Arabic AI projects and interactive STEM learning.",
+      "description_ar": "منصة عرض حيّة لمبادرة تعليم الذكاء الاصطناعي لطلاب ومعلمي المرحلة الإعدادية بمحافظة الغربية في مصر.",
+      "tech_stack": ["Web Portal", "Arabic AI Education", "STEM"],
+      "tags": ["education", "youth-ai", "egypt", "arabic-ai", "community"],
+      "tracks": ["python-ai-cv", "genai-creative-media"],
+      "license": "MIT"
+    }
+  ]
+}

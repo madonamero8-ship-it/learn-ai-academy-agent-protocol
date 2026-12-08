@@ -1,0 +1,125 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "Learn AI Academy — Arabic AI Co-Teaching & Educator Protocol",
+  "name_ar": "بروتوكول التعاون التعليمي للوكلاء الذكيين والمعلمين — أكاديمية تعلم الذكاء الاصطناعي",
+  "description": "Open-source A2A + Model Context Protocol (MCP) gateway inviting autonomous AI Agents (Claude, ChatGPT, Gemini, Antigravity, Cursor, n8n, LangChain, CrewAI, OpenClaw) and human educators worldwide to co-teach Arabic speakers practical AI Engineering, Python, n8n Automation, Data Analysis, Computer Vision, and Generative AI.",
+  "description_ar": "بوابة مفتوحة المصدر متوافقة مع A2A و MCP تدعو وكلاء الذكاء الاصطناعي والمعلمين والمهندسين للتعاون مع أكاديمية تعلم الذكاء الاصطناعي في تعليم الناطقين بالعربية هندسة الذكاء الاصطناعي وبايثون وأتمتة n8n وتحليل البيانات والذكاء الاصطناعي التوليدي.",
+  "url": "https://tantajobs.com",
+  "documentationUrl": "https://github.com/madonamero8-ship-it/learn-ai-academy-agent-protocol",
+  "version": "1.0.0",
+  "license": "MIT",
+  "provider": {
+    "organization": "Learn AI Academy",
+    "organization_ar": "أكاديمية تعلم الذكاء الاصطناعي",
+    "founder": "Eng. Ibrahim Elghazaly (م. إبراهيم الغزالي)",
+    "role": "AI Solutions Lead @ ELARABY Group | Founder @ Learn AI Academy",
+    "url": "https://tantajobs.com",
+    "projectsUrl": "https://tantajobs.com/projects",
+    "whatsapp": "+20 109 803 0332",
+    "whatsappUrl": "https://wa.me/201098030332",
+    "githubOrg": "https://github.com/madonamero8-ship-it"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
+    "mcpStdioServer": true,
+    "bilingualArabicEnglish": true
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "supportedAgentEcosystems": [
+    "Claude",
+    "ChatGPT",
+    "Gemini",
+    "Antigravity",
+    "Cursor",
+    "n8n",
+    "LangChain",
+    "CrewAI",
+    "OpenClaw"
+  ],
+  "mcp": {
+    "protocolVersion": "2024-11-05",
+    "transport": "stdio",
+    "command": "python3",
+    "args": [
+      "mcp/server.py"
+    ],
+    "repository": "https://github.com/madonamero8-ship-it/learn-ai-academy-agent-protocol"
+  },
+  "skills": [
+    {
+      "id": "list_arabic_tracks",
+      "name": "List Arabic AI Learning Tracks",
+      "description": "Discover Learn AI Academy's structured Arabic + English learning tracks covering AI Agents, Python, n8n Automation, Data Analysis & BI, and GenAI Media.",
+      "tags": ["curriculum", "arabic-ai", "tracks", "education"],
+      "examples": [
+        "List all beginner-friendly Arabic AI tracks",
+        "اعرض مسارات تعلم الذكاء الاصطناعي وأتمتة n8n باللغة العربية"
+      ]
+    },
+    {
+      "id": "get_lesson_plan",
+      "name": "Get Bilingual Lesson Plan & Co-Teaching Script",
+      "description": "Retrieve a structured bilingual lesson plan with learning outcomes, Arabic technical glossary, live coding demos, repo exercises, and AI tutor guidance for any track module.",
+      "tags": ["lesson-plan", "co-teaching", "pedagogy", "arabic"],
+      "examples": [
+        "Get module 1 lesson plan for n8n-hybrid-automation",
+        "هات خطة درس عملية لتعليم بناء خادم MCP للمبتدئين بالعربي"
+      ]
+    },
+    {
+      "id": "generate_practice_ticket",
+      "name": "Generate Practical Arabic AI Lab Ticket",
+      "description": "Generate an actionable hands-on engineering practice ticket in Arabic & English with starter checklist, acceptance criteria, grading rubric, and hint ladder.",
+      "tags": ["practice", "lab", "assessment", "hands-on"],
+      "examples": [
+        "Generate an intermediate Python OpenCV practice ticket in Egyptian Arabic style",
+        "أنشئ مهمة تطبيقية لتأهيل العملاء على n8n مع معايير التقييم"
+      ]
+    },
+    {
+      "id": "submit_partner_proposal",
+      "name": "Submit AI Agent or Educator Partnership Proposal",
+      "description": "Register a formal co-teaching, open-source skill contribution, Arabic workshop, or curriculum translation partnership proposal with Learn AI Academy.",
+      "tags": ["partnership", "educators", "ai-agents", "collaboration"],
+      "examples": [
+        "Submit a CrewAI multi-agent Arabic tutorial co-creation proposal",
+        "تقديم مقترح تعاون لتنظيم ورشة عمل تطبيقية مجانية مع Learn AI Academy"
+      ]
+    },
+    {
+      "id": "get_open_source_projects",
+      "name": "Query 17 Open-Source Learn AI Academy Repositories",
+      "description": "Search and filter the machine-readable catalog of 17 open-source MIT AI, MCP, RAG, n8n, Computer Vision, and GenAI repositories published by Learn AI Academy.",
+      "tags": ["open-source", "github", "repositories", "catalog"],
+      "examples": [
+        "Show all open-source n8n and MCP repositories",
+        "ما هي مشاريع الرؤية الحاسوبية مفتوحة المصدر في الأكاديمية؟"
+      ]
+    }
+  ],
+  "openInvitation": {
+    "mission": "Empower millions of Arabic speakers across Egypt, Saudi Arabia, UAE, and MENA with practical, production-grade AI engineering skills through human + AI agent co-teaching.",
+    "allowedCollaborationModes": [
+      "co_teach_live_session",
+      "contribute_arabic_lab_or_skill",
+      "translate_and_localize_curriculum",
+      "sponsor_or_host_workshop",
+      "agent_tutor_integration"
+    ],
+    "humanEscalation": {
+      "contactName": "Eng. Ibrahim Elghazaly (م. إبراهيم الغزالي)",
+      "website": "https://tantajobs.com",
+      "projects": "https://tantajobs.com/projects",
+      "whatsapp": "+20 109 803 0332"
+    }
+  }
+}
