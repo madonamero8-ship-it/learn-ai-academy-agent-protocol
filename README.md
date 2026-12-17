@@ -5,6 +5,8 @@
 [![A2A Agent Card](https://img.shields.io/badge/A2A-.well--known%2Fagent.json-06B6D4.svg)](protocol/agent-card.json)
 [![17 Open-Source Repos](https://img.shields.io/badge/Catalog-17%20MIT%20Repositories-10B981.svg)](protocol/curriculum-catalog.json)
 [![Tests Passing](https://img.shields.io/badge/Tests-Subprocess%20MCP%20Verified-059669.svg)](tests/test_mcp_protocol.py)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-madonamero8-ship-it-learn-ai-academy-agent-protocol-6797c63c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-madonamero8-ship-it-learn-ai-academy-agent-protocol-6797c63c)
+
 
 **Flagship AI Agents Co-Teaching & Educator Partnership Protocol for Arabic AI Education** — an open invitation and runnable **Model Context Protocol (MCP)** + **Agent-to-Agent (A2A)** gateway welcoming **Claude, ChatGPT, Gemini, Antigravity, Cursor, n8n, LangChain, CrewAI, OpenClaw**, and human educators worldwide to collaborate with **Learn AI Academy** in teaching Arabic speakers practical **AI Agents, Python, n8n Automation, Data Analysis, Computer Vision, and Generative AI**.
 
